@@ -19,6 +19,7 @@
 - Плитка быстрого управления в шторке уведомлений (Quick Settings `TileService`).
 - Оформление: системная, тёмная, AMOLED и светлая темы, 5 акцентных цветов, опциональная поддержка Material You, компактные карточки и настройка отображения адреса сервера.
 - Адаптивная и монохромная иконка приложения для themed icons (Material You / Samsung One UI).
+- Встроенная проверка и установка обновлений из GitHub Releases (раздел **Настройки -> Приложение**).
 
 ## Технические требования
 
@@ -44,6 +45,11 @@
 - `app/src/main/java/com/prikolov/vpn/data/` — подписки, парсер конфигов и VLESS, флаги стран, HWID, настройки, пинг, проверка доступности, список приложений.
 - `app/src/main/java/com/prikolov/vpn/vpn/` — `MyVpnService`, `LibboxCore`, `DefaultNetworkMonitor`, `LocalResolver`, `VpnState`, `VpnTileService`.
 - `app/src/main/java/com/prikolov/vpn/ui/` — экраны Compose (Серверы, Доступность, Настройки и подразделы) и тема.
+
+## Участники
+
+- `nrav5tvennik` — автор и владелец проекта.
+- `Antigravity` (Google DeepMind) — AI-ассистент разработки (архитектура, код, интерфейс, настройка сборки и релизов).
 
 ## Примечание
 
