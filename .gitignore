@@ -1,0 +1,15 @@
+.gradle/
+build/
+app/build/
+local.properties
+*.iml
+.idea/
+*.keystore
+*.jks
+captures/
+.DS_Store
+Thumbs.db
+
+# External reference repository and large prebuilt core binary (>100 MB)
+reference/
+app/libs/libbox.aar
