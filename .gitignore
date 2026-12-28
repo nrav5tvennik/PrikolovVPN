@@ -6,6 +6,7 @@ local.properties
 .idea/
 *.keystore
 *.jks
+keystore.properties
 captures/
 .DS_Store
 Thumbs.db
