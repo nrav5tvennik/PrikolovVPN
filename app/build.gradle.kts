@@ -14,6 +14,18 @@ val keystoreProperties = Properties().apply {
         FileInputStream(keystorePropertiesFile).use { load(it) }
     }
 }
+val releaseStoreFilePath = keystoreProperties.getProperty("storeFile")?.trim().orEmpty()
+val releaseStorePassword = keystoreProperties.getProperty("storePassword")?.takeIf { it.isNotBlank() }
+val releaseKeyAlias = keystoreProperties.getProperty("keyAlias")?.takeIf { it.isNotBlank() }
+val releaseKeyPassword = keystoreProperties.getProperty("keyPassword")?.takeIf { it.isNotBlank() }
+val hasReleaseSigning = keystorePropertiesFile.exists() &&
+    releaseStoreFilePath.isNotEmpty() &&
+    releaseStorePassword != null &&
+    releaseKeyAlias != null &&
+    releaseKeyPassword != null
+if (keystorePropertiesFile.exists() && !hasReleaseSigning) {
+    logger.warn("keystore.properties is incomplete; release signing config will be skipped.")
+}
 
 android {
     namespace = "com.prikolov.vpn"
@@ -23,8 +35,8 @@ android {
         applicationId = "com.prikolov.vpn"
         minSdk = 26
         targetSdk = 35
-        versionCode = 4
-        versionName = "0.2"
+        versionCode = 5
+        versionName = "0.3"
 
         vectorDrawables {
             useSupportLibrary = true
@@ -32,12 +44,12 @@ android {
     }
 
     signingConfigs {
-        if (keystorePropertiesFile.exists()) {
+        if (hasReleaseSigning) {
             create("release") {
-                storeFile = rootProject.file(keystoreProperties.getProperty("storeFile"))
-                storePassword = keystoreProperties.getProperty("storePassword")
-                keyAlias = keystoreProperties.getProperty("keyAlias")
-                keyPassword = keystoreProperties.getProperty("keyPassword")
+                storeFile = rootProject.file(releaseStoreFilePath)
+                storePassword = releaseStorePassword
+                keyAlias = releaseKeyAlias
+                keyPassword = releaseKeyPassword
             }
         }
     }
@@ -46,7 +58,7 @@ android {
         release {
             isMinifyEnabled = false
             isDebuggable = false
-            if (keystorePropertiesFile.exists()) {
+            if (hasReleaseSigning) {
                 signingConfig = signingConfigs.getByName("release")
             }
             proguardFiles(
